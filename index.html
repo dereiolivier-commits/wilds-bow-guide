@@ -852,9 +852,9 @@ const ewChart = () => { const M = 28, pc = v => (v/M*100).toFixed(2)+"%";
 const scard = (title, icon, tint, inner, id) => `<details class="card fold skill ${tint}"${id?` id="${id}"`:""}><summary class="band"><span class="chev" aria-hidden="true"></span>${icon?ico(icon):""}<span class="bname">${title}</span></summary>${inner}</details>`;
 // Advanced Combos (times measured from the clips 2026-11-11: first frame of the first attack/dash to first frame of the final dash): rows = [time, combo steps, MV/s, eMV/s, MV, eMV, highlight]; assuming 3 ticks
 const CB_RAMP = [
-  [3.43,["CS1","CS2","PS3","PV3"],55.2,3.4,189.5,11.8,0,{clip:"ramp_cs1_cs2",st:7.2,coat:4/3.43,pi:[86.1,3.4,295.7,11.7],note:`The most basic ramp-up combo. It’s <strong class="hi">flexible</strong>: you can move during the first 2 shots.`}],
-  [3.45,["CS1","Dash","CS2","PS3","PV3"],54.9,3.4,189.5,11.8,0,{clip:"ramp_cs1_dash",st:12.1,coat:4/3.45,pi:[85.7,3.4,295.7,11.7],note:`This variation lets you <strong class="hi">reposition</strong> better, but consumes more <strong class="hi">stamina</strong>.`}],
-  [3.15,["CS2","PS3","PV3"],57.0,3.6,179.5,11.4,0,{clip:"ramp_cs2",st:7.4,coat:3/3.15,pi:[89.7,3.6,282.5,11.2],note:`The <strong class="hi">fastest</strong> ramp-up combo. Holding your charge while standing still charges faster, so you can skip the first shot and open with a Charged Shot 2. The catch: you have to <strong class="hi">stay stationary</strong>, so you can’t reposition during it.`}],
+  [3.72,["Reload","CS1","CS2","PS3","PV3"],50.9,3.2,189.5,11.8,0,{clip:"ramp_cs1_cs2",st:6.6,coat:4/3.72,pi:[79.5,3.1,295.7,11.7],note:`The most basic ramp-up combo. It’s <strong class="hi">flexible</strong>: you can move during the first 2 shots.`}],
+  [3.75,["Reload","CS1","Dash","CS2","PS3","PV3"],50.5,3.1,189.5,11.8,0,{clip:"ramp_cs1_dash",st:11.1,coat:4/3.75,pi:[78.9,3.1,295.7,11.7],note:`This variation lets you <strong class="hi">reposition</strong> better, but consumes more <strong class="hi">stamina</strong>.`}],
+  [3.48,["Reload","CS2","PS3","PV3"],51.6,3.3,179.5,11.4,0,{clip:"ramp_cs2",st:6.7,coat:3/3.48,pi:[81.2,3.2,282.5,11.2],note:`The <strong class="hi">fastest</strong> ramp-up combo. Holding your charge while standing still charges faster, so you can skip the first shot and open with a Charged Shot 2. The catch: you have to <strong class="hi">stay stationary</strong>, so you can’t reposition during it.`}],
 ];
 const CB_DD = [
   [3.27,["Dash","CS3","PS3","PV3","*Dash Dance"],59.2,4.0,193.5,13.0,1,{clip:"dd_full",st:14.6,coat:3/3.27,pi:[94.6,3.9,308.9,12.9],note:`The Bow’s most <strong class="hi">classic DPS combo</strong>. Apart from the Thousand Dragons combos, it’s one of the highest DPS combos available, and it’s highly flexible.`}],
@@ -871,7 +871,7 @@ const cbCol = r => r>=.87 ? "#2fb35a" : r>=.78 ? "#8cbf2e" : r>=.66 ? "#b8b82a" 
 const CB_MAX = {cr:[61.2,4.0], pi:[100.8,4.1]};
 const cbVals = (cr, pi) => `<span class="v-cr">${cr}</span><span class="v-pi">${pi}</span>`;
 const cbBar = (v, m, i, cls) => `<b class="${cls}" style="width:${v/CB_MAX[m][i]*100}%;background:${i?"#6aa3e0":cbCol(v/CB_MAX[m][0])}"></b>`;
-const cbStep = (k,i) => k[0]==="*" ? `<span class="cbk dd">${k.slice(1)}</span>` : `${i?`<i aria-hidden="true">›</i>`:""}<span class="cbk${k==="TD"?" td":k==="Dash"?" dash":""}">${k}</span>`;
+const cbStep = (k,i) => k[0]==="*" ? `<span class="cbk dd">${k.slice(1)}</span>` : `${i?`<i aria-hidden="true">›</i>`:""}<span class="cbk${k==="TD"?" td":(k==="Dash"||k==="Reload")?" dash":""}">${k}</span>`;
 // stamina used per second, measured from clips (full bar = 150); bar scaled to CB_STMAX
 const CB_STMAX = 25;
 const cbSt = v => `<div class="cb-st" title="Stamina used per second (full bar = 150)"><em>Stamina</em><div class="sb"><b style="width:${Math.min(v/CB_STMAX,1)*100}%"></b></div><span>${v.toFixed(1)}<small>/s</small></span></div>`;
