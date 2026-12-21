@@ -481,6 +481,16 @@ dialog input:focus{outline:none}
 .chan strong{color:var(--cream);font-size:1.05rem;overflow-wrap:anywhere}
 .chan .txt span{color:var(--muted);font-size:.9rem}
 .chan-go{color:var(--amber);font-weight:700;font-size:.9rem;flex:none}
+.vidlink{display:flex;align-items:center;gap:1.1rem;padding:.9rem 1.1rem;margin:1.4rem 0 1.6rem;text-decoration:none;color:var(--ink);border-color:#5a2a26;background:linear-gradient(135deg,rgba(220,58,44,.14),rgba(220,58,44,.03)),var(--card)}
+.vidlink:hover{filter:brightness(1.12)}
+.vidlink .vthumb{position:relative;flex:none;width:200px;aspect-ratio:16/9;border-radius:9px;overflow:hidden;border:2px solid var(--edge)}
+.vidlink .vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vidlink .vthumb svg{position:absolute;right:7px;bottom:7px;width:34px;height:24px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.vidlink .txt{display:flex;flex-direction:column;gap:.2rem;min-width:0;flex:1}
+.vidlink small{color:var(--amber);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.vidlink strong{color:var(--cream);font-size:1.05rem;line-height:1.3}
+.vidlink .txt>span{color:var(--muted);font-size:.9rem}
+@media (max-width:560px){.vidlink{flex-direction:column;align-items:stretch;gap:.75rem;padding:.8rem}.vidlink .vthumb{width:100%}.vidlink .chan-go{align-self:flex-end}}
 .chan.mine{border-color:#f0c46a;background:linear-gradient(135deg,rgba(240,196,106,.16),rgba(240,196,106,.04)) ,var(--card);box-shadow:0 0 0 1px rgba(240,196,106,.25),0 0 22px rgba(240,196,106,.18);padding:1.3rem 1.4rem;margin:0 0 1.5rem}
 .faqbtn{margin-top:1.2rem;font:inherit;font-size:1.05rem;font-weight:800;letter-spacing:.05em;color:#2a1f0c;background:linear-gradient(180deg,#f6d488,#d9a640);border:2px solid #121212;border-radius:999px;padding:.55rem 1.4rem;cursor:pointer;box-shadow:0 0 0 1px rgba(255,230,170,.5),0 0 18px rgba(240,196,106,.35),0 4px 10px rgba(0,0,0,.5)}.faqbtn:hover{filter:brightness(1.08)}
 #faq{scroll-margin-top:80px}
@@ -1133,6 +1143,7 @@ const VIEWS = {
     <h1 class="page-h">Endgame</h1>
     <button class="iconbtn skip" data-scroll="meta-builds">Skip to builds <span aria-hidden="true">↓</span></button>
     <div class="guide">
+      <a class="card vidlink" href="https://www.youtube.com/watch?v=GIostU-KWDk" target="_blank" rel="noopener"><span class="vthumb"><img src="img/endgame_video_thumb.webp" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span><span class="txt"><small>Prefer video?</small><strong>Best Endgame Bow Builds (Refreshed)</strong><span>If you prefer video format, you can watch the endgame builds video here instead.</span></span><span class="chan-go">Watch ↗</span></a>
       <h2>Gogma Artian bows</h2>
       <p>With the addition of <strong class="hi">Gogmazios</strong> bows, we now have an upgrade to the Artian bows. By choosing the Focus of the weapon, you can now select your main coating.</p>
       <p><strong class="c-pierce">Pierce Coatings</strong> since the TU4 buffs are now the most dominant coatings for the majority of endgame fights.<br>
