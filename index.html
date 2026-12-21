@@ -33,7 +33,7 @@ a{color:var(--link);text-underline-offset:2px}a:hover{color:#c4ecf8}
 h1,h2,h3{color:var(--cream);line-height:1.2;margin:0;text-wrap:balance;font-weight:700}
 
 /* shared card look */
-.card{background:var(--card);border:3px solid var(--edge);border-radius:16px;box-shadow:0 5px 0 var(--shadow);overflow:hidden}
+.card{background:var(--card);border:3px solid var(--edge);border-radius:16px;box-shadow:0 2px 0 var(--shadow);overflow:hidden}
 .card>.band{background:var(--card-deep);padding:.65rem 1rem;color:var(--cream);font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:.7rem;border-bottom:2px solid var(--edge)}
 .ico{width:38px;height:38px;flex:none;display:block}
 .t-red{--card:var(--t-red);--card-deep:#382c2d}
@@ -169,19 +169,19 @@ main{padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px)
 .view{max-width:800px;display:flex;flex-direction:column;gap:0}
 
 /* hero: dark-to-gold header with faint ornaments (Olivier's reference: the game's weapon intro screen) */
-.hero{position:relative;overflow:hidden;border:3px solid var(--edge);border-radius:16px;box-shadow:0 5px 0 var(--shadow);margin:0 0 1.5rem;min-height:250px;display:flex;align-items:center;min-height:300px;
+.hero{position:relative;overflow:hidden;border:3px solid var(--edge);border-radius:16px;box-shadow:0 2px 0 var(--shadow);margin:0 0 1.5rem;min-height:250px;display:flex;align-items:center;min-height:300px;
   background:radial-gradient(120% 140% at 95% 10%,#8a6d2c 0%,#5a4519 28%,#2e2511 55%,#16130c 80%),#16130c;color:#e7c873}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 0% 100%,rgba(0,0,0,.55),transparent 70%),repeating-radial-gradient(circle at 30% 40%,rgba(255,230,160,.025) 0 1px,transparent 1px 3px);pointer-events:none}
 .hero-art{position:absolute;left:0;top:0;height:100%;object-position:52% center;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);z-index:0;width:calc(100% - 470px);object-fit:cover}
 @media (max-width:560px){.hero-art{max-width:none;width:100%;opacity:.28;-webkit-mask-image:none;mask-image:none}}
 .hero .orn{position:absolute;inset:0;width:100%;height:100%;color:#d8b860}.hero::after{z-index:0}
 .hero-in{position:relative;z-index:1;padding:2rem clamp(1.2rem,4vw,2.6rem);max-width:480px;margin-left:auto}
-.hero .kicker{margin:0;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#d8bd7a}
+.hero .kicker{margin:0;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#f0d998}
 .hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(3.2rem,9vw,5rem);line-height:1;letter-spacing:.01em;color:#f6ead0;display:flex;align-items:center;gap:.9rem;margin:.3rem 0 .2rem;text-shadow:0 2px 12px rgba(0,0,0,.5)}
 .hero h1 img{height:.82em;width:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
 .hero .rule{display:flex;align-items:center;margin:.6rem 0 1rem}.hero .rule b{flex:1;height:1px;background:linear-gradient(90deg,rgba(241,230,204,.7),rgba(241,230,204,.35))}
 .hero .rule i{width:9px;height:9px;border:1.5px solid rgba(241,230,204,.8);transform:rotate(45deg);flex:none}
-.hero p{max-width:46ch;color:#e3d7bb;font-size:1rem;margin:0}
+.hero p{max-width:46ch;color:#e3d7bb;font-size:1rem;margin:0;text-wrap:pretty}
 @media (max-width:560px){.hero-in{margin-left:0}.hero{min-height:220px}}
 
 /* progression path */
@@ -201,10 +201,10 @@ main{padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px)
 /* quest rank plate, recreated from the in-game quest list */
 .path .hr,.mu-ranks .hr{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;padding:.22rem .7rem .22rem .45rem;border-radius:6px;background:linear-gradient(180deg,#a86c3e 0%,#935a30 50%,#74401c 100%);border:2px solid #3e220c;box-shadow:inset 0 0 0 1px rgba(255,214,170,.28),inset 0 -3px 4px rgba(40,18,4,.35);color:#fff;font-weight:800;font-size:.92rem;letter-spacing:.02em;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #2a1406,0 0 3px #2a1406}
 .path .hr svg,.mu-ranks .hr svg{width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 0 #2a1406)}
-.path span{color:var(--muted);font-size:.9rem}
+.path span{color:#cfc6b2;font-size:.9rem}
 
 .section-h{font-size:1.4rem;margin:2.5rem 0 .2rem}
-.section-sub{color:var(--muted);margin:0 0 1rem}
+.section-sub{color:var(--muted);margin:0 0 1rem;text-wrap:pretty}
 .smallnote{color:var(--muted);font-size:.78rem;font-style:italic;margin:-.4rem 0 .7rem;opacity:.85}
 
 .linklist{list-style:none;padding:0;margin:0}
@@ -251,7 +251,7 @@ main{padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px)
 .c-pierce{color:#7fb2f2;font-weight:700}.c-close{color:#fff;font-weight:700}.c-power{color:#ee6f69;font-weight:700}
 .page-h+.banner{margin-top:1.2rem}
 .banner.reco{margin-top:-.5rem}.banner.reco p{margin:.4rem 0 0;max-width:68ch}
-.banner{background:var(--card);border:2px solid var(--edge);border-left:5px solid var(--amber);padding:.7rem 1rem;border-radius:10px;margin:0 0 1rem;font-size:.95rem}
+.banner{background:var(--card);border:2px solid var(--edge);padding:.7rem 1rem;border-radius:10px;margin:0 0 1rem;font-size:.95rem}
 
 /* build cards */
 .build{margin:0 0 1.5rem}
@@ -508,7 +508,7 @@ dialog input:focus{outline:none}
 .vidlink .txt>span{color:var(--muted);font-size:.9rem}
 @media (max-width:560px){.vidlink{flex-direction:column;align-items:stretch;gap:.75rem;padding:.8rem}.vidlink .vthumb{width:100%}.vidlink .chan-go{align-self:flex-end}}
 .chan.mine{border-color:#f0c46a;background:linear-gradient(135deg,rgba(240,196,106,.16),rgba(240,196,106,.04)) ,var(--card);box-shadow:0 0 0 1px rgba(240,196,106,.25),0 0 22px rgba(240,196,106,.18);padding:1.3rem 1.4rem;margin:0 0 1.5rem}
-.faqbtn{margin-top:1.2rem;font:inherit;font-size:1.05rem;font-weight:800;letter-spacing:.05em;color:#2a1f0c;background:linear-gradient(180deg,#f6d488,#d9a640);border:2px solid #121212;border-radius:999px;padding:.55rem 1.4rem;cursor:pointer;box-shadow:0 0 0 1px rgba(255,230,170,.5),0 0 18px rgba(240,196,106,.35),0 4px 10px rgba(0,0,0,.5)}.faqbtn:hover{filter:brightness(1.08)}
+.faqbtn{margin-top:1.2rem;font:inherit;font-size:1.05rem;font-weight:800;letter-spacing:.05em;color:#2a1f0c;background:linear-gradient(180deg,#f6d488,#d9a640);border:2px solid #121212;border-radius:999px;padding:.55rem 1.4rem;cursor:pointer;box-shadow:0 2px 0 var(--shadow)}.faqbtn:hover{filter:brightness(1.08)}
 #faq{scroll-margin-top:80px}
 .bline{display:block;margin-top:.45rem}
 .chanlink{font-weight:700;white-space:nowrap}.chanlink img{width:1.4em;height:1.4em;vertical-align:middle;margin:-.3em .35em -.2em 0;border-radius:50%;box-shadow:0 0 0 1.5px #f0c46a}
@@ -652,8 +652,8 @@ details.skill>.lvg{margin-top:.9rem}
 /* Compare your reinforcements (Endgame page) */
 .rc-worst{margin:0;padding:.5rem 1rem;border-top:2px solid #161616;max-width:none;font-size:.85rem;color:var(--muted)}.rc-worst b{color:#ee8f88;font-weight:700}.rc-worst span{display:block;margin-bottom:.15rem;font-size:.78rem;font-weight:700;color:var(--ink)}
 .rc{margin:1rem 0 .5rem}.rc>.band{margin:0}
-.rc{border-color:#8a6a24;box-shadow:0 5px 0 var(--shadow),0 0 0 1px rgba(224,168,58,.25),0 0 18px rgba(224,168,58,.18)}
-.rc[open]{border-color:var(--edge);box-shadow:0 5px 0 var(--shadow)}
+.rc{border-color:#8a6a24;box-shadow:0 2px 0 var(--shadow),0 0 0 1px rgba(224,168,58,.25),0 0 18px rgba(224,168,58,.18)}
+.rc[open]{border-color:var(--edge);box-shadow:0 2px 0 var(--shadow)}
 .rc-sum{list-style:none;cursor:pointer;background:linear-gradient(90deg,#3a3326,var(--card-deep))!important;color:var(--cream)}
 .rc-sum::-webkit-details-marker{display:none}
 .rc-sum:hover{color:#ffe7b0}
@@ -712,6 +712,34 @@ details.skill>.lvg{margin-top:.9rem}
 .rc-tools{display:flex;gap:.5rem;padding:.6rem 1rem .8rem;border-top:2px solid #161616;flex-wrap:wrap;margin-top:auto}
 .rc-foot{margin:0;padding:.55rem 1rem .7rem;font-size:.78rem;color:var(--muted);border-top:2px solid #161616;background:var(--card-deep)}
 @media (max-width:480px){.rc-grid{gap:.35rem}.rc-opt{font-size:.8rem;padding:.4rem .25rem}.rc-opt small{font-size:.68rem}}
+
+/* home critique fixes 2026-12-21 */
+.hero p.upd{margin:.7rem 0 0;font-size:.8rem;font-weight:600;color:#cdbf9c;letter-spacing:.03em}
+.path a:focus-visible,.linklist a:focus-visible{outline:3px solid var(--amber);outline-offset:-4px;border-radius:12px}
+.linklist a:focus-visible{border-radius:4px}
+.section-h:focus{outline:none}
+.linklist .txt{flex-direction:column;justify-content:flex-start;gap:.1rem}
+.path li.card{transition:border-color .15s}.path li.card:hover{border-color:#8a7a55}.path a:hover{filter:none}
+.path strong::after{content:" →";color:var(--muted);font-weight:600;transition:color .15s}.path a:hover strong::after{color:var(--amber)}
+.faq details{padding:0}.faq summary{padding:.8rem 1rem;min-height:44px;box-sizing:border-box}.faq details>div{margin:0 1rem .9rem;padding-left:0;border-left:0}
+.homefoot{margin:2.2rem 0 .5rem;font-size:.85rem;color:var(--muted);text-align:center;text-wrap:pretty}.homefoot .bline{display:inline;margin:0}.homefoot .bline::before{content:" "}.homefoot a{color:var(--cream)}
+@media (max-width:560px){.top .iconbtn,.subbtn{min-height:44px;box-sizing:border-box}}
+@media (max-width:420px){.brand-t{font-size:0}.brand-t::after{content:"Bow Guide";font-size:1rem}}
+
+/* endgame critique fixes 2026-12-21 */
+.skip.gone{display:none}
+details.build{scroll-margin-top:140px}
+.build.fold{transition:border-color .15s}.build.fold:hover{border-color:#5a5446}
+@media (hover:hover){.vswitch::after{content:"⇄ Click to switch"}}
+.tag.settag{color:color-mix(in srgb,var(--c) 72%,#fff)}
+.dmg-cap{margin:.7rem 1rem 0;font-size:.85rem;color:var(--muted)}
+.guide.eg>p{max-width:70ch}
+.guide p{text-wrap:pretty}
+.shot.figzoom{display:block;width:100%;margin:1rem 0;padding:0;background:none;border:0;cursor:zoom-in}.shot.figzoom img.figure{margin:0;max-width:100%}
+@media (max-width:560px){.dmg-grp{grid-template-columns:1fr;gap:.3rem}.dmg-hz{display:flex;gap:.35rem;align-items:baseline}.dmg-hz b{display:inline}}
+@media (max-width:700px){#zoomDlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;margin:0;overscroll-behavior:contain}#zoomDlg img{width:1100px;max-width:none}#zoomDlg::before{content:"Drag to move around";position:sticky;left:0;top:0;display:block;padding:.6rem 1rem;font-size:.85rem;color:var(--muted);background:var(--ground)}}
+.build.fold>summary.band[style*="--b1"]{background:linear-gradient(90deg,color-mix(in srgb,var(--b1) 38%,#262626),color-mix(in srgb,var(--b1) 8%,#262626) 75%)}
+.build.fold>summary.band[style*="--b2"]{background:linear-gradient(90deg,color-mix(in srgb,var(--b1) 38%,#262626),color-mix(in srgb,var(--b2) 30%,#262626) 70%,color-mix(in srgb,var(--b2) 14%,#262626))}
 </style>
 
 <header class="top">
@@ -722,7 +750,7 @@ details.skill>.lvg{margin-top:.9rem}
   </a>
   <span class="spacer"></span>
   <a class="subbtn" href="https://www.youtube.com/channel/UCj5rxzvXpiPASGNw4-z_BbA?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe to Tidus69 on YouTube"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5v9l8-4.5z" fill="#cc0022"/></svg><span class="sublbl">Subscribe</span></a>
-  <button class="iconbtn" id="searchBtn" aria-label="Search"><svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="slbl">Search</span><span class="kbd">⌘K</span></button>
+  <button class="iconbtn" id="searchBtn" aria-label="Search"><svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="slbl">Search</span><span class="kbd" id="kbdHint">⌘K</span></button>
 </header>
 
 <div class="shell">
@@ -837,10 +865,13 @@ function buildImage(name, tag, img, alt, notes, tint){
     ${notes?`<div class="notes">${notes}</div>`:""}
   </details>`;
 }
+// build bar tints (Olivier 2026-12-21): Gogmazios gold, Gore builds purple, Gore/Soul purple to Lord's Soul beige
+const BARCOL = {"Gogmazios 4P":"--b1:#d9b25a","Gore Magala":"--b1:#b58bd6","Gore/Soul":"--b1:#b58bd6;--b2:#d8c7a3","Convert Element":"--b1:#b58bd6","Anti-AT Arkveld":"--b1:#b58bd6"};
 function buildSwitch(name, tag, variants, abnote){
   const tags = [].concat(tag).map(t=>t==="WIP"?`<span class="tag wiptag"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14H1z" fill="#f0c46a"/><path d="M8 6v4" stroke="#2e2e2e" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="12" r="1" fill="#2e2e2e"/></svg>Under construction</span>`:Array.isArray(t)?`<span class="tag settag" style="--c:${SETCOL[t[0]]||"var(--amber)"}">${t[0]}${t[1]!=null?" "+t[1]:""}</span>`:`<span class="tag">${t}</span>`).join("");
-  return `<details class="card build fold">
-    <summary class="band"><span class="chev" aria-hidden="true"></span><span class="bname">${name}</span><span class="tags">${tags}</span></summary>
+  const bid = name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  return `<details class="card build fold" id="${bid}">
+    <summary class="band"${BARCOL[name]?` style="${BARCOL[name]}"`:""}><span class="chev" aria-hidden="true"></span><span class="bname">${name}</span><span class="tags">${tags}</span></summary>
     <div class="vswitch" role="tablist" aria-label="${name} version">${variants.map((v,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-variant="${i}"${/god charm/i.test(v.label)?' class="god"':""}>${v.label}</button>`).join("")}</div>
     ${abnote?`<p class="abnote">${abnote}</p>`:""}
     ${variants.map((v,i)=>`<div class="variant"${i?" hidden":""}>
@@ -1050,10 +1081,10 @@ const VIEWS = {
         <h1><img src="img/bow_mark.webp" alt="">Bow</h1>
         <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
         <p>From early game builds to endgame. From basic guides to advanced techniques. Learn everything you need to know about the Bow.</p>
+        <p class="upd">Updated for TU4 · December 2026</p>
         <button class="faqbtn" data-scroll="faq">FAQ <span aria-hidden="true">↓</span></button>
       </div>
     </section>
-    <p class="banner">This site is a refresh of the <a href="${DOC}" target="_blank" rel="noopener">Bow Compendium</a>. Big credit to <strong>p_chu</strong>, <strong>ninjazenia</strong> and <strong>Miltek</strong> for creating and maintaining the original Compendium.<span class="bline">For more information on Bow, you can also check out my channel <a class="chanlink" href="https://www.youtube.com/channel/UCj5rxzvXpiPASGNw4-z_BbA" target="_blank" rel="noopener"><img src="img/tidus_logo.webp" alt="">Tidus69</a>.</span></p>
 
     <h2 class="section-h">Builds</h2>
     <p class="section-sub">Armor and weapons for each stage of the game.</p>
@@ -1082,7 +1113,7 @@ const VIEWS = {
       <li><a href="#videos">${ico("videos")}<span class="txt"><strong>Videos</strong><span>YouTube channels to follow</span></span></a></li>
     </ul>
 
-    <h2 class="section-h" id="faq">Frequently asked questions</h2>
+    <h2 class="section-h" id="faq" tabindex="-1">Frequently asked questions</h2>
     <div class="card faq">
       <details><summary>Which coating should my endgame bow have?</summary><div>
         <p>Since TU4, <strong class="c-close">Close-Range</strong> and <strong class="c-pierce">Pierce</strong> are both strong on Gogma Artian bows.</p>
@@ -1100,6 +1131,7 @@ const VIEWS = {
         <p><span class="ans">No.</span> Piercing Shots <strong class="hi">does not buff</strong> <strong class="c-pierce">Pierce Coatings</strong>.</p>
         <p>It only buffs Dragon Piercer (not the Focus Strike) and Thousand Dragons. Spread/Power Shots still works the same for Pierce bows.</p></div></details>
     </div>
+    <p class="homefoot">This site is a refresh of the <a href="${DOC}" target="_blank" rel="noopener">Bow Compendium</a>. Big credit to <strong>p_chu</strong>, <strong>ninjazenia</strong> and <strong>Miltek</strong> for creating and maintaining the original Compendium.<span class="bline">For more information on Bow, you can also check out my channel <a class="chanlink" href="https://www.youtube.com/channel/UCj5rxzvXpiPASGNw4-z_BbA" target="_blank" rel="noopener"><img src="img/tidus_logo.webp" alt="">Tidus69</a>.</span></p>
 
   `},
 
@@ -1170,15 +1202,15 @@ const VIEWS = {
     <div class="mu-ranks pagerank">${rank("#dc3a2c","HR 100+")}</div>
     <h1 class="page-h">Endgame</h1>
     <div class="stickrow"><button class="iconbtn skip" data-scroll="meta-builds">Skip to builds <span aria-hidden="true">↓</span></button><a class="vidpill" href="https://www.youtube.com/watch?v=GIostU-KWDk" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span class="vp-w">Watch video</span><span class="vp-s">Video</span></a></div>
-    <div class="guide">
+    <div class="guide eg">
       <a class="card vidlink" href="https://www.youtube.com/watch?v=GIostU-KWDk" target="_blank" rel="noopener"><span class="vthumb"><img src="img/endgame_video_thumb.webp" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span><span class="txt"><small>Prefer video?</small><strong>Best Endgame Bow Builds (Refreshed)</strong><span>If you prefer video format, you can watch the endgame builds video here instead.</span></span><span class="chan-go">Watch ↗</span></a>
       <h2>Gogma Artian bows</h2>
       <p>With the addition of <strong class="hi">Gogmazios</strong> bows, we now have an upgrade to the Artian bows. By choosing the Focus of the weapon, you can now select your main coating.</p>
       <p><strong class="c-pierce">Pierce Coatings</strong> since the TU4 buffs are now the most dominant coatings for the majority of endgame fights.<br>
       <strong class="c-close">Close range Coatings</strong> are best for matchups where pierce doesn't work well.<br>
       <strong class="c-power">Power coatings</strong> were already struggling, but since Affinity Focus is the worst tradeoff, they maintain their position of worst coating.</p>
-      <p>Refer to <a href="#matchups">matchup page</a> for more info</p>
-      <img class="figure" style="max-width:528px" src="img/tarred_devices.webp" alt="Tarred Device tradeoffs. Attack Focus, Close Range Coatings: +10 Raw, -15% Aff. Affinity Focus, Power Coatings: +10% Aff, -10 Raw, -20 Ele. Element Focus, Pierce Coatings: +30 Ele, -5% Aff." loading="lazy">
+      <p>Refer to <a href="#matchups">matchup page</a> for more info.</p>
+      <button class="shot figzoom" style="max-width:528px" data-zoom="img/tarred_devices.webp" aria-label="Open Tarred Device tradeoffs full size"><img class="figure" src="img/tarred_devices.webp" alt="Tarred Device tradeoffs. Attack Focus, Close Range Coatings: +10 Raw, -15% Aff. Affinity Focus, Power Coatings: +10% Aff, -10 Raw, -20 Ele. Element Focus, Pierce Coatings: +30 Ele, -5% Aff." loading="lazy"></button>
 
       <h2>Ideal reinforcements</h2>
       <p class="banner">These ideal reinforcements are a guideline. Try to get as close as possible, but small variations are OK.<br>These are the general recommendations. If a build needs specific reinforcements, it will be specified in the <a href="#meta-builds" data-scroll="meta-builds" onclick="event.preventDefault()">builds below</a>, e.g. the <strong class="hi">Anti-AT Arkveld</strong> build.</p>
@@ -1190,7 +1222,7 @@ const VIEWS = {
       <h2>RNG charms</h2>
       <p>RNG charms are a small damage upgrade, usually around 2%, give or take. They can also be quite comfortable thanks to the extra armor decoration slots, which make it easy to fit more <strong class="hi">Constitution</strong>.</p>
       <p>In the picture below, the <strong style="color:#7fd19a">green skills</strong> are usually the best, but any skill combination shown is acceptable.</p>
-      <img class="figure" style="max-width:480px" src="img/golden_age_charm.webp" alt="Golden Age Charm (God Charm) options. Weapon skill, one of: Spread/Power Shots 1, Critical Eye 3 (best), Charge Master 3, Attack Boost 3. Armor skill, one of: Agitator 1, Weakness Exploit 1 (best), Adrenaline Rush 1, Burst 1. Slots: Critical plus two optional." loading="lazy">
+      <button class="shot figzoom" style="max-width:480px" data-zoom="img/golden_age_charm.webp" aria-label="Open God Charm options full size"><img class="figure" src="img/golden_age_charm.webp" alt="Golden Age Charm (God Charm) options. Weapon skill, one of: Spread/Power Shots 1, Critical Eye 3 (best), Charge Master 3, Attack Boost 3. Armor skill, one of: Agitator 1, Weakness Exploit 1 (best), Adrenaline Rush 1, Burst 1. Slots: Critical plus two optional." loading="lazy"></button>
       <p>In the builds, each <strong class="hi">God Charm</strong> version shows a specific God Charm. If yours is a little different, you can still use the same build, but you'll have to shuffle the decorations around to keep the same skills.</p>
 
       <h2>Which build for you?</h2>
@@ -1201,6 +1233,7 @@ const VIEWS = {
     </div>
     <section class="card build dmg">
       <div class="band"><span>Damage by elemental hitzone</span></div>
+      <p class="dmg-cap">Other builds show the % difference compared to <strong class="hi">Gogmazios 4P</strong>.</p>
       <div class="vswitch" role="tablist" aria-label="Charm"><button type="button" role="tab" aria-selected="true" data-variant="0">Craftable charm</button><button type="button" role="tab" aria-selected="false" data-variant="1" class="god">God Charm</button></div>
       <div class="legend">${DMG_B.map(([n,c])=>`<span style="--c:${c}"><i></i>${n}</span>`).join("")}</div>
       <div class="variant">${dmgChart(DMG.craft)}</div>
@@ -1210,11 +1243,16 @@ const VIEWS = {
       <p>For most people, the <strong class="hi">Gogmazios 4P</strong> build offers the best balance between high DPS, comfort and defense.</p>
       <p>If you're looking for the absolute best damage, the <strong class="hi">Gore</strong> builds are generally better. <strong class="hi">Gore/Soul</strong> is even slightly better if you have high DPS, but the RNG is difficult: it requires both a God Charm and Lord's Soul + Gore Magala on the weapon.</p></div>
     <div class="guide">
-      <h2 id="meta-builds">Meta builds</h2>
+      <h2 id="meta-builds">Generalist builds</h2>
+      <p class="section-sub">Strong in most endgame fights.</p>
     </div>
     ${buildSwitch("Gogmazios 4P",[["Mutual Hostility",2],["Scorcher",1],["Burst Boost",1]],[{label:"Constitution 3",img:"dps_build.webp",alt:"DPS set: Calamitous Angel with G. Rathalos Helm β, Gogmazios Mail β, G. Ebony Braces β, Gogmazios Coil α, Gogmazios Greaves and Agitator Charm III. Weakness Exploit 5, Peak Performance 5, Agitator 5.",notes:GOG_NOTE},{label:"Constitution 5",img:"comfort_build.webp",alt:"Comfort set: Calamitous Angel with G. Ebony Helm β, Gogmazios Mail β, G. Rath Braces β, Gogmazios Coil α, Gogmazios Greaves and Agitator III. Weakness Exploit 5, Constitution 5, Stamina Surge 3.",notes:GOG_NOTE},{label:"God Charm",img:"gogma_dps_god_build_v3.webp",alt:"Gogmazios 4P DPS with a God Charm: Constitution 5, Affinity EX instead of Attack III, Critical III weapon deco, Expert jewels in the talisman slots.",notes:GOG_NOTE}],"Gogmazios Greaves can be α or β")}
     ${buildSwitch("Gore Magala",[["Black Eclipse",1],["Scorcher",1],["Mutual Hostility",1]],[{label:"Constitution 2",img:"gore_dps_build_v4.webp",alt:"DPS set: Calamitous Angel with Sororal Earrings A, Gogmazios Mail B, G. Rath Braces B, Dahaad Shardcoil Y, Gogmazios Greaves and Weakness Exploit III talisman. Flawless jewels instead of Counter. Weakness Exploit 5, Agitator 5, Peak Performance 5, Adrenaline Rush 4, Constitution 2, Burst 1.",notes:GM_NOTE},{label:"Constitution 5",img:"gore_comfort_build_v3.webp",alt:"Comfort set: Calamitous Angel with Arkvulcan Helm Y, Gogmazios Mail B, G. Rath Braces B, Gore Coil A, Gogmazios Greaves and Agitator III talisman. Flawless jewels instead of Counter. Weakness Exploit 5, Agitator 5, Constitution 5, Peak Performance 5, Adrenaline Rush 3.",notes:GM_NOTE},{label:"God Charm",img:"gore_dps_god_build_v3.webp",alt:"Gore Magala DPS with a God Charm: Sororal Earrings α, Gogmazios Mail β, G. Rathalos Vambraces β, Dahaad Shardcoil γ, Gogmazios Greaves α and a Spread/Agitator 1 charm. Agitator 5, Constitution 5, Weakness Exploit 5, Critical Boost 4, Peak Performance 4.",notes:GM_NOTE}])}
     ${buildSwitch("Gore/Soul",[["Black Eclipse",1],["Mutual Hostility",1],["Lord's Soul"]],[{label:"Constitution 3",img:"gore_souls_con3_build_v2.webp",alt:"Gore/Soul, Constitution 3: Calamitous Angel with Sororal Earrings α, Gogmazios Mail α, Arkvulcan Vambraces γ, Dahaad Shardcoil γ, Gogmazios Greaves α and Weakness Exploit III talisman. Weakness Exploit 5, Agitator 5, Adrenaline Rush 4, Peak Performance 4, Constitution 3. Set bonuses Gogmapocalypse, Gore Magala's Tyranny, Lord's Soul.",notes:GS_NOTE},{label:"God Charm",img:"gore_souls_god_build_v3.webp",alt:"Gore/Soul, God Charm: the same build with a custom charm.",notes:GS_NOTE}],"Any Gogmazios piece can be α or β")}
+    <div class="guide">
+      <h2 id="specialist-builds">Specialist builds</h2>
+      <p class="section-sub">Made for specific matchups.</p>
+    </div>
     ${buildSwitch("Convert Element",[["Black Eclipse",1],["Scorcher",1],["Lord's Soul"]],[{label:"Constitution 3",img:"convert_element_con3_build_v2.webp",alt:"Convert Element, Constitution 3: Calamitous Angel with Arkvulcan Helm γ, Arkvulcan Mail γ, G. Rath Braces β, Rathalos Coil β, Gore Greaves β and Agitator III talisman. Weakness Exploit 5, Agitator 5, Constitution 3, Antivirus 3, Counterstrike 3, Convert Element 3, Adrenaline Rush 2. Set bonuses Scorcher, Gore Magala's Tyranny, Lord's Soul.",notes:CE_NOTE},{label:"Constitution 5",img:"convert_element_con5_build_v2.webp",alt:"Convert Element, Constitution 5: the same build with Tenderizer on the chest and Rathalos Vambraces β. Weakness Exploit 5, Constitution 5, Agitator 4, Antivirus 3, Counterstrike 3, Convert Element 3, Adrenaline Rush 2.",notes:CE_NOTE}])}
     ${buildSwitch("Anti-AT Arkveld",[["Black Eclipse",1],["Lord's Soul"]],[{label:"DPS",img:"anti_at_arkveld_dps_build_v2.webp",alt:"Anti-AT Arkveld DPS: Calamitous Angel (Attack EX ×2, Attack III ×2, Affinity EX) with Arkvulcan Helm γ, Gogmazios Mail β, Arkvulcan Vambraces γ, Gore Coil β, Gogmazios Greaves β and a Spread/Power Shots + Convert Element talisman. Constitution 5, Peak Performance 5, Weakness Exploit 5, Agitator 3, Antivirus 3, Adrenaline Rush 2, Flayer 2, Speed Eating 2. Set bonuses Gogmapocalypse, Gore Magala's Tyranny, Lord's Soul.",notes:AT_NOTE},{label:"Comfort",img:"anti_at_arkveld_comfort_build_v2.webp",alt:"Anti-AT Arkveld Comfort: Calamitous Angel with Arkvulcan Helm γ, Arkvulcan Mail γ, G. Rathalos Vambraces β, Gore Coil α, Rathalos Greaves β and a Spread/Power Shots + Agitator talisman. Constitution 5, Weakness Exploit 5, Agitator 3, Antivirus 3, Convert Element 3, Peak Performance 3, Evade Window 2, Blight Resistance 1. Set bonuses Arkveld's Hunger, Gore Magala's Tyranny, Rathalos's Flare, Lord's Soul.",notes:AT_NOTE}],"Any Gogmazios piece can be α or β")}
 
@@ -1577,7 +1615,7 @@ const side = document.getElementById("side");
 const groups = {};
 ORDER.forEach(id=>{ const g = VIEWS[id].group || "Start"; (groups[g] ||= []).push(id); });
 side.innerHTML = Object.entries(groups).map(([g,ids])=>`
-  <div class="navgroup"><h4>${g}</h4>${ids.map(id=>{ const ic = VIEWS[id].icon || NAVICON[id]; const st = NAVSTAR[id]; return `<a href="#${id}" data-id="${id}"${st?` class="navbuild ${st[1]}" style="--star:${st[0]}"`:""}>${st?`<svg class="navstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.6-5.5 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L1.9 9l7.2-.6z" fill="${st[0]}" stroke="#2a1406" stroke-width="1.6" stroke-linejoin="round"/></svg>`:ic?`<img src="img/${ic}.webp" alt="">`:""}${VIEWS[id].title}</a>`; }).join("")}</div>`).join("");
+  <div class="navgroup"><h4>${g}</h4>${ids.map(id=>{ const ic = VIEWS[id].icon || NAVICON[id]; const st = NAVSTAR[id]; return `<a href="#${id}" data-id="${id}"${st?` class="navbuild ${st[1]}"`:""}>${st?`<svg class="navstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.6-5.5 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L1.9 9l7.2-.6z" fill="${st[0]}" stroke="#2a1406" stroke-width="1.6" stroke-linejoin="round"/></svg>`:ic?`<img src="img/${ic}.webp" alt="">`:""}${VIEWS[id].title}</a>`; }).join("")}</div>`).join("");
 
 const main = document.getElementById("main");
 let navDepth = 0;
@@ -1624,7 +1662,11 @@ main.addEventListener("click", e=>{ const b = e.target.closest("[data-scroll]");
   const view = t.closest(".view"), goal = ()=> t.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(t).scrollMarginTop || 0);
   if(view){ view.style.paddingBottom = ""; const short = goal() + innerHeight - document.documentElement.scrollHeight; if(short > 0) view.style.paddingBottom = `${short}px`; }
   t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  if(t.hasAttribute("tabindex")) t.focus({preventScroll:true});
   let n = 0; const fix = ()=>{ if(Math.abs(scrollY - goal()) > 2) window.scrollTo(0, goal()); if(++n < 3) setTimeout(fix, 400); }; setTimeout(fix, 900); });
+
+// skip buttons: hide once their target section is reached
+addEventListener("scroll", ()=>{ main.querySelectorAll(".skip[data-scroll]").forEach(b=>{ const t=document.getElementById(b.dataset.scroll); if(t) b.classList.toggle("gone", t.getBoundingClientRect().top < 200 || (t.getBoundingClientRect().top < innerHeight && scrollY + innerHeight >= document.documentElement.scrollHeight - 4)); }); }, {passive:true});
 
 // build image zoom
 const zoomDlg = document.getElementById("zoomDlg"), zoomImg = document.getElementById("zoomImg");
@@ -1644,6 +1686,7 @@ function doSearch(){
 }
 function openSearch(){ q.value=""; doSearch(); dlg.showModal(); q.focus(); }
 document.getElementById("searchBtn").addEventListener("click", openSearch);
+{const k=document.getElementById("kbdHint"); if(k && !/Mac|iPhone|iPad/.test(navigator.platform)) k.textContent="Ctrl K";}
 document.addEventListener("keydown", e=>{ if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="k"){ e.preventDefault(); openSearch(); }});
 q.addEventListener("input", doSearch);
 q.addEventListener("keydown", e=>{
