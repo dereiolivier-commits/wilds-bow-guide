@@ -1089,6 +1089,8 @@ const VIEWS = {
   "low-rank":{ group:"Builds", title:"Progression", desc:"Story armor pieces by chapter", html:()=>`
     <div class="mu-ranks pagerank">${rank("#3aa3dc","HR 1-40")}</div>
     <h1 class="page-h">Progression</h1>
+    <div class="stickrow"><a class="vidpill" href="https://www.youtube.com/watch?v=znI6NeAKSU0" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span class="vp-w">Watch video</span><span class="vp-s">Video</span></a></div>
+    <a class="card vidlink" href="https://www.youtube.com/watch?v=znI6NeAKSU0" target="_blank" rel="noopener"><span class="vthumb"><img src="img/progression_video_thumb.webp" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span><span class="txt"><small>Prefer video?</small><strong>Bow Progression Builds: New Save to Endgame</strong><span>If you prefer video format, you can watch the progression builds video here instead.</span></span><span class="chan-go">Watch ↗</span></a>
     <p class="banner">Every build and upgrade listed below is <strong class="hi">optional</strong>. The story is quite easy, so feel free to upgrade as much or as little as you want.</p>
     <div class="guide">
       <h2 id="low-rank-chapters">Low Rank</h2>
@@ -1127,8 +1129,9 @@ const VIEWS = {
   "high-rank":{ group:"Builds", title:"Early Endgame", desc:"High rank progression pieces", html:()=>`
     <div class="mu-ranks pagerank">${rank("#ee7a3c","HR 41-100")}</div>
     <h1 class="page-h">Early Endgame</h1>
-    <button class="iconbtn skip" data-scroll="ee-builds">Skip to build <span aria-hidden="true">↓</span></button>
+    <div class="stickrow"><button class="iconbtn skip" data-scroll="ee-builds">Skip to build <span aria-hidden="true">↓</span></button><a class="vidpill" href="https://www.youtube.com/watch?v=znI6NeAKSU0" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span class="vp-w">Watch video</span><span class="vp-s">Video</span></a></div>
     <div class="guide">
+      <a class="card vidlink" href="https://www.youtube.com/watch?v=znI6NeAKSU0" target="_blank" rel="noopener"><span class="vthumb"><img src="img/progression_video_thumb.webp" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span><span class="txt"><small>Prefer video?</small><strong>Bow Progression Builds: New Save to Endgame</strong><span>If you prefer video format, you can watch the progression builds video here instead.</span></span><span class="chan-go">Watch ↗</span></a>
       <p class="banner">The goal here is to get ready for <strong class="hi">Gogmazios</strong> and the other endgame monsters once you reach <strong class="hi">HR&nbsp;100</strong>. To do so, we will optimize our current build as well as prepare some equipment for the actual endgame.</p>
       <p>You now have access to the highest tier of <span style="white-space:nowrap"><img class="inico" src="img/relic_device_red.webp" alt=""><strong class="hi">Artian weapons</strong></span>. Not only are they your best weapons now, but they’ll also be upgradable and a core part of your builds with <strong class="hi">Gogmazios</strong> bows.</p>
       <p>Look out for these investigations that reward both <strong class="hi">Rarity&nbsp;8 Artian devices</strong> and <strong class="hi">decorations</strong>. You will need both for endgame builds.</p>
@@ -1456,6 +1459,8 @@ const VIEWS = {
   `},
   matchups:{ group:"Resources", icon:"matchups", title:"Match-ups", desc:"Best element for each monster", html:()=>`
     <h1 class="page-h">Match-ups</h1>
+    <div class="stickrow"><a class="vidpill" href="https://www.youtube.com/watch?v=GC4kG0KODRg" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span class="vp-w">Watch video</span><span class="vp-s">Video</span></a></div>
+    <a class="card vidlink" href="https://www.youtube.com/watch?v=GC4kG0KODRg" target="_blank" rel="noopener"><span class="vthumb"><img src="img/pierce_video_thumb.webp" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span><span class="txt"><small>Prefer video?</small><strong>Why is Pierce Bow So Strong?</strong><span>If you prefer video format, you can watch the Pierce coating video here instead.</span></span><span class="chan-go">Watch ↗</span></a>
     <div class="mu">
       ${[["Close-Ranged Coatings","c-close",["Chatacabra","Balahara","Doshaguma","Guardian Doshaguma","Blangonga","Congalala","Yian Kut-Ku","Lala Barina","Nerscylla","Hirabami","Ajarakan","Xu Wu","Guardian Fulgur Anjanath","Guardian Ebony Odogaron","Gypceros","Rathalos","Rathian","Lagiacrus","Mizutsune","Gore Magala","Omega Planetes"]],["Pierce Coatings","c-pierce",["Quematrice","Rompopolo","Guardian Rathalos","Gravios","Seregios","Rey Dau","Uth Duna","Nu Udra","Jin Dahaad","Guardian Arkveld","Arkveld","Zoh Shia","Gogmazios"]]].map(([t,c,ms])=>`<section class="card mu-card">
         <div class="band mu-band-${c.slice(2)}"><img src="img/coat/${c.slice(2)}.webp" alt=""><span class="${c}">${t}</span></div>
