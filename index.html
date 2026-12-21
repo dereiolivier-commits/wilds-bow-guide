@@ -392,6 +392,11 @@ main{padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px)
 @media (max-width:560px){.cp-row{grid-template-columns:1.6rem 1fr auto}.cp-mons{grid-column:2/3}.cp-c{grid-row:1/3;grid-column:3}}
 .mu-end{margin-bottom:1.25rem}
 .mu-ranks{display:flex;gap:.45rem}
+.mu-sbtn{all:unset;cursor:pointer;display:inline-flex;border-radius:7px;transition:opacity .15s,filter .15s}
+.mu-sbtn:focus-visible{outline:2px solid #f0c46a;outline-offset:2px}
+.mu-sbtn.off{opacity:.38;filter:grayscale(.7)}.mu-sbtn:hover{filter:brightness(1.12)}.mu-sbtn.off:hover{opacity:.7}
+.mu-sbtn[aria-pressed="true"] .hr{box-shadow:0 0 0 2px #f0c46a,0 0 10px rgba(240,196,106,.45)}
+.mu-stack img.dim{filter:grayscale(1) brightness(.32)}.cp-row.dim{opacity:.45}
 .pagerank{margin-bottom:.6rem}
 .pagerank .hr{font-size:1.05rem;padding:.3rem .85rem .3rem .55rem}
 .pagerank .hr svg{width:24px;height:24px}
@@ -407,10 +412,13 @@ main{padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px)
 .mu-colname{display:flex;align-items:center;gap:.4rem;font-weight:700;font-size:.95rem;white-space:nowrap}
 .mu-colname img{width:24px;height:24px}
 @media (max-width:560px){.mu-col{grid-template-columns:1fr}.mu-stack img{width:40px;height:40px}}
+@media (max-width:440px){.mu-stack img{width:34px;height:34px}}
 .mu-note{margin:0;padding:.2rem 1rem 1rem;font-size:.8rem;color:var(--muted)}
 @media (max-width:480px){.mu-row{grid-template-columns:92px 1fr}}
 .mu-grid{list-style:none;margin:0;padding:1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.6rem}
 .mu-grid li{background:var(--card-deep);border:2px solid var(--edge);border-radius:10px;padding:6px 4px 8px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.mu-grid .mu-a{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;color:inherit;text-decoration:none}
+.mu-grid li:has(.mu-a):hover{filter:brightness(1.18)}
 .mu-grid img{display:block;width:100%;max-width:96px;aspect-ratio:1;object-fit:contain}
 .mu-grid span{font-size:.72rem;font-weight:600;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
 .chain{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.5rem 0 .8rem}
@@ -760,9 +768,18 @@ const rank = (star,label) => `<span class="hr"><svg viewBox="0 0 24 24" aria-hid
 const NAVSTAR = {"low-rank":["#3aa3dc","s-blue"],"high-rank":["#ee7a3c","s-orange"],"endgame":["#dc3a2c","s-red"]};
 const EL_COL = {fire:"#e87b6f",water:"#79acdf",ice:"#b3e9ff",thunder:"#e3c55c",dragon:"#a58bd6"};
 const MU_EL = {fire:["Congalala","Blangonga","Gypceros","Doshaguma","Guardian Doshaguma","Lala Barina","Nerscylla","Hirabami","Jin Dahaad","Lagiacrus","Gore Magala","Gogmazios"],water:["Quematrice","Rompopolo","Ajarakan","Nu Udra","Gravios","Guardian Ebony Odogaron"],ice:["Yian Kut-Ku","Xu Wu","Guardian Fulgur Anjanath","Rey Dau"],thunder:["Chatacabra","Balahara","Uth Duna","Mizutsune","Seregios","Omega Planetes"],dragon:["Rathian","Rathalos","Guardian Rathalos","Arkveld","Guardian Arkveld","Zoh Shia","Gogmazios"]};
-const MU_END = [["Close-Ranged","close",["Omega Planetes","Gore Magala","Lagiacrus","Mizutsune","Rathalos"]],["Pierce","pierce",["Gogmazios","Zoh Shia","Seregios","Rey Dau","Uth Duna","Nu Udra","Jin Dahaad","Arkveld"]]];
+const MU_END = [["Close-Ranged","close",["Omega Planetes","Zoh Shia","Gore Magala","Lagiacrus","Mizutsune","Rathalos"]],["Pierce","pierce",["Gogmazios","Seregios","Rey Dau","Uth Duna","Nu Udra","Jin Dahaad","Arkveld"]]];
 const EL_INFO = {fire:["Fire","#e87b6f"],water:["Water","#79acdf"],ice:["Ice","#b3e9ff"],thunder:["Thunder","#e3c55c"],dragon:["Dragon","#a58bd6"]};
 const muImg = m => `<img src="img/mu/${m.toLowerCase().replace(/ /g,"-")}.webp" alt="${m}" title="${m}" loading="lazy">`;
+// Endgame star ranks per monster (Olivier 2026-12-21); badge toggle filters Endgame match-ups + crafting priority
+const MU_STAR = {"Omega Planetes":[9],"Zoh Shia":[10],"Gore Magala":[9],"Lagiacrus":[9],"Mizutsune":[9],"Rathalos":[9],"Gogmazios":[9,10],"Seregios":[9],"Rey Dau":[10],"Uth Duna":[10],"Nu Udra":[10],"Jin Dahaad":[10],"Arkveld":[10]};
+const muOn = {9:true, 10:true}; // star badges toggle independently; off = greyed out, never removed (Olivier 2026-12-21)
+const muAct = m => (MU_STAR[m]||[9,10]).some(n => muOn[n]);
+const muStarBtns = () => `<span class="mu-ranks mu-stars">${[[9,"#ee7a3c"],[10,"#dc3a2c"]].map(([n,c])=>`<button type="button" class="mu-sbtn${muOn[n]?"":" off"}" data-mustar="${n}" aria-pressed="${muOn[n]}" title="${n}★ monsters on/off">${rank(c,String(n))}</button>`).join("")}</span>`;
+const muEndCols = () => MU_END.map(([t,k,ms])=>`<div class="mu-col">
+        <div class="mu-colname"><img src="img/coat/${k}.webp" alt=""><span class="c-${k}">${t}</span></div>
+        <div class="mu-hbar"><div class="mu-stack b-${k}">${ms.map(m=>`<img${muAct(m)?"":` class="dim"`} src="img/mu/${m.toLowerCase().replace(/ /g,"-")}.webp" alt="${m}" title="${m}">`).join("")}</div><strong class="mu-count">${ms.filter(muAct).length}</strong></div>
+      </div>`).join("");
 const craftPriority = () => { const rows = [];
   MU_END.forEach(([t,k,ms]) => Object.keys(EL_INFO).forEach(e => { const hit = ms.filter(m => MU_EL[e].includes(m)); if (hit.length) rows.push({k,t,e,hit}); }));
   rows.sort((a,b) => b.hit.length - a.hit.length || (a.k==="pierce"?-1:1) - (b.k==="pierce"?-1:1));
@@ -1462,9 +1479,9 @@ const VIEWS = {
     <div class="stickrow"><a class="vidpill" href="https://www.youtube.com/watch?v=GC4kG0KODRg" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span class="vp-w">Watch video</span><span class="vp-s">Video</span></a></div>
     <a class="card vidlink" href="https://www.youtube.com/watch?v=GC4kG0KODRg" target="_blank" rel="noopener"><span class="vthumb"><img src="img/pierce_video_thumb.webp" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span><span class="txt"><small>Prefer video?</small><strong>Why is Pierce Bow So Strong?</strong><span>If you prefer video format, you can watch the Pierce coating video here instead.</span></span><span class="chan-go">Watch ↗</span></a>
     <div class="mu">
-      ${[["Close-Ranged Coatings","c-close",["Chatacabra","Balahara","Doshaguma","Guardian Doshaguma","Blangonga","Congalala","Yian Kut-Ku","Lala Barina","Nerscylla","Hirabami","Ajarakan","Xu Wu","Guardian Fulgur Anjanath","Guardian Ebony Odogaron","Gypceros","Rathalos","Rathian","Lagiacrus","Mizutsune","Gore Magala","Omega Planetes"]],["Pierce Coatings","c-pierce",["Quematrice","Rompopolo","Guardian Rathalos","Gravios","Seregios","Rey Dau","Uth Duna","Nu Udra","Jin Dahaad","Guardian Arkveld","Arkveld","Zoh Shia","Gogmazios"]]].map(([t,c,ms])=>`<section class="card mu-card">
+      ${[["Close-Ranged Coatings","c-close",["Chatacabra","Balahara","Doshaguma","Guardian Doshaguma","Blangonga","Congalala","Yian Kut-Ku","Lala Barina","Nerscylla","Hirabami","Ajarakan","Xu Wu","Guardian Fulgur Anjanath","Guardian Ebony Odogaron","Gypceros","Rathalos","Rathian","Lagiacrus","Mizutsune","Gore Magala","Omega Planetes","Zoh Shia"]],["Pierce Coatings","c-pierce",["Quematrice","Rompopolo","Guardian Rathalos","Gravios","Seregios","Rey Dau","Uth Duna","Nu Udra","Jin Dahaad","Guardian Arkveld","Arkveld","Gogmazios"]]].map(([t,c,ms])=>`<section class="card mu-card">
         <div class="band mu-band-${c.slice(2)}"><img src="img/coat/${c.slice(2)}.webp" alt=""><span class="${c}">${t}</span></div>
-        <ul class="mu-grid">${ms.map(m=>`<li style="${muTint(m)}"><img src="img/mu/${m.toLowerCase().replace(/ /g,"-")}.webp" alt="" loading="lazy"><i class="mu-ei">${Object.keys(MU_EL).filter(e=>MU_EL[e].includes(m)).map(e=>`<img src="img/el/${e}.webp" alt="${e}" title="${e}">`).join("")}</i><span>${m}</span></li>`).join("")}</ul>
+        <ul class="mu-grid">${ms.map(m=>`<li style="${muTint(m)}"><a class="mu-a" href="https://robomeche.github.io/MHWilds-Database/?monster=${encodeURIComponent(m.replace(/ /g,"_"))}" target="_blank" rel="noopener" title="${m}: hitzones and data"><img src="img/mu/${m.toLowerCase().replace(/ /g,"-")}.webp" alt="" loading="lazy"><i class="mu-ei">${Object.keys(MU_EL).filter(e=>MU_EL[e].includes(m)).map(e=>`<img src="img/el/${e}.webp" alt="${e}" title="${e}">`).join("")}</i><span>${m}</span></a></li>`).join("")}</ul>
       </section>`).join("")}
     </div>
     <section class="card mu-card mu-els">
@@ -1480,11 +1497,8 @@ const VIEWS = {
     </section>
     <p class="banner">Although there is more <strong class="c-close">Close range Coatings</strong> in total, <strong class="c-pierce">Pierce Coating</strong> dominates the endgame matchups.</p>
     <section class="card mu-card mu-end">
-      <div class="band"><span>Endgame match-ups</span><span class="mu-ranks">${rank("#ee7a3c","9")}${rank("#dc3a2c","10")}</span></div>
-      <div class="mu-cols">${MU_END.map(([t,k,ms])=>`<div class="mu-col">
-        <div class="mu-colname"><img src="img/coat/${k}.webp" alt=""><span class="c-${k}">${t}</span></div>
-        <div class="mu-hbar"><div class="mu-stack b-${k}">${ms.map(m=>`<img src="img/mu/${m.toLowerCase().replace(/ /g,"-")}.webp" alt="${m}" title="${m}">`).join("")}</div><strong class="mu-count">${ms.length}</strong></div>
-      </div>`).join("")}</div>
+      <div class="band"><span>Endgame match-ups</span>${muStarBtns()}</div>
+      <div class="mu-cols">${muEndCols()}</div>
     </section>
     <section class="card mu-card cp" id="crafting-priority">
       <div class="band"><span>Bow crafting priority</span><span class="mu-ranks">${rank("#ee7a3c","9")}${rank("#dc3a2c","10")}</span></div>
@@ -1599,6 +1613,9 @@ main.addEventListener("input", cbhEv); main.addEventListener("change", cbhEv);
 main.addEventListener("focusin", e=>{ if(e.target.matches && e.target.matches("#combo-helper [data-cbh=n]")) e.target.select(); });
 main.addEventListener("click", e=>{ const t = e.target.closest("[data-cbmode]"); if(!t) return; const w = t.closest(".cb-wrap");
   w.querySelectorAll("[data-cbmode]").forEach(x=>x.setAttribute("aria-selected", x.dataset.cbmode===t.dataset.cbmode)); w.classList.toggle("pierce", t.dataset.cbmode==="pi"); });
+main.addEventListener("click", e=>{ const t = e.target.closest("[data-mustar]"); if(!t) return; const n = +t.dataset.mustar; muOn[n] = !muOn[n];
+  main.querySelectorAll(".mu-stars").forEach(x=>x.outerHTML=muStarBtns());
+  const c=main.querySelector(".mu-end .mu-cols"); if(c) c.innerHTML=muEndCols(); });
 main.addEventListener("click", e=>{ if(!e.target.closest(".backbtn")) return; if(navDepth>1) history.back(); else location.hash = "#home"; });
 
 // in-page jumps (the hash is used for page routing, so scroll instead of linking)
