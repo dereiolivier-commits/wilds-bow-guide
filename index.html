@@ -237,6 +237,14 @@ main{padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px)
 .skip{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:4;align-self:flex-start;font-size:1rem;font-weight:700;padding:.6rem 1.15rem;border:2px solid #f0c46a;background:#2a2620;color:#f6d488;box-shadow:0 0 0 1px rgba(240,196,106,.35),0 0 14px rgba(240,196,106,.35),0 4px 10px rgba(0,0,0,.55)}
 .abnote{margin:.6rem 1rem 0;font-size:.88rem;font-style:italic;font-weight:600;color:#f0c46a}
 .skip:hover{background:#36302a;border-color:#ffd98a}
+/* sticky row: skip button + small "Watch video" pill (Olivier 2026-12-21) */
+.stickrow{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:4;align-self:flex-start;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1rem}
+.stickrow .skip{position:static;margin-top:0}
+.vidpill{display:inline-flex;align-items:center;gap:.45rem;padding:.38rem .8rem;border-radius:999px;font-size:.85rem;font-weight:700;color:#f1e6cc;text-decoration:none;background:#2e2423;border:2px solid #7a3a34;box-shadow:0 4px 10px rgba(0,0,0,.55)}
+.vidpill svg{width:20px;height:14px;flex:none}
+.vidpill:hover{background:#3a2c2a;border-color:#a04a42}
+.vidpill .vp-s{display:none}
+@media (max-width:440px){.stickrow{flex-wrap:nowrap;gap:.45rem}.stickrow .skip{font-size:.9rem;padding:.5rem .85rem;white-space:nowrap}.vidpill{padding:.36rem .65rem;white-space:nowrap}.vidpill .vp-w{display:none}.vidpill .vp-s{display:inline}}
 #meta-builds,#ee-builds,#combo-helper{scroll-margin-top:130px}.skip+.guide>.banner:first-child{margin-top:1.4rem}
 .backbtn{display:inline-flex;align-items:center;gap:.4rem;margin-bottom:1rem;width:fit-content;justify-self:start;align-self:start}
 .backbtn:hover{border-color:var(--amber)}
@@ -1141,7 +1149,7 @@ const VIEWS = {
   endgame:{ group:"Builds", title:"Endgame", desc:"Gogma Artian bows and meta builds", html:()=>`
     <div class="mu-ranks pagerank">${rank("#dc3a2c","HR 100+")}</div>
     <h1 class="page-h">Endgame</h1>
-    <button class="iconbtn skip" data-scroll="meta-builds">Skip to builds <span aria-hidden="true">↓</span></button>
+    <div class="stickrow"><button class="iconbtn skip" data-scroll="meta-builds">Skip to builds <span aria-hidden="true">↓</span></button><a class="vidpill" href="https://www.youtube.com/watch?v=GIostU-KWDk" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span class="vp-w">Watch video</span><span class="vp-s">Video</span></a></div>
     <div class="guide">
       <a class="card vidlink" href="https://www.youtube.com/watch?v=GIostU-KWDk" target="_blank" rel="noopener"><span class="vthumb"><img src="img/endgame_video_thumb.webp" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span><span class="txt"><small>Prefer video?</small><strong>Best Endgame Bow Builds (Refreshed)</strong><span>If you prefer video format, you can watch the endgame builds video here instead.</span></span><span class="chan-go">Watch ↗</span></a>
       <h2>Gogma Artian bows</h2>
@@ -1195,6 +1203,8 @@ const VIEWS = {
   basics:{ group:"Guides", icon:"bow_basics", title:"Bow Basics", desc:"Bow core moveset", html:()=>`
     <article class="guide">
       <h1 class="page-h">Bow Basics</h1>
+      <div class="stickrow"><a class="vidpill" href="https://www.youtube.com/watch?v=d8PNM2v13Cs" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span class="vp-w">Watch video</span><span class="vp-s">Video</span></a></div>
+      <a class="card vidlink" href="https://www.youtube.com/watch?v=d8PNM2v13Cs" target="_blank" rel="noopener"><span class="vthumb"><img src="img/bow_guide_video_thumb.webp" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span><span class="txt"><small>Prefer video?</small><strong>Complete Bow Guide (Updated)</strong><span>If you prefer video format, you can watch the complete Bow guide video here instead.</span></span><span class="chan-go">Watch ↗</span></a>
       <p class="page-lede">The goal of Bow is to get to max charge as fast as possible and stay there as long as possible, while using as many Power Shots and Power Volleys as you can.</p>
       ${controlsCard()}
       <h2>Charge levels</h2>
@@ -1284,6 +1294,8 @@ const VIEWS = {
   "focus-mode":{ group:"Guides", icon:"add_moves4", title:"Additional Moves", desc:"All extra moves", html:()=>`
     <article class="guide">
       <h1 class="page-h">Additional Moves</h1>
+      <div class="stickrow"><a class="vidpill" href="https://www.youtube.com/watch?v=d8PNM2v13Cs" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span class="vp-w">Watch video</span><span class="vp-s">Video</span></a></div>
+      <a class="card vidlink" href="https://www.youtube.com/watch?v=d8PNM2v13Cs" target="_blank" rel="noopener"><span class="vthumb"><img src="img/bow_guide_video_thumb.webp" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span><span class="txt"><small>Prefer video?</small><strong>Complete Bow Guide (Updated)</strong><span>If you prefer video format, you can watch the complete Bow guide video here instead.</span></span><span class="chan-go">Watch ↗</span></a>
 
       <h2 id="hailstorm">Focus Strike: Hailstorm</h2>
       <p>Like every weapon, Bow has a Focus Strike to target and destroy wounds. Unlike most weapons, it has <strong class="hi">no real utility</strong>: it only does damage and fills a bit of your <a href="#basics/trick-arrow-gauge">Trick Arrow Gauge</a>.</p>
