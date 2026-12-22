@@ -184,6 +184,37 @@ main{padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px)
 .hero p{max-width:46ch;color:#e3d7bb;font-size:1rem;margin:0;text-wrap:pretty}
 @media (max-width:560px){.hero-in{margin-left:0}.hero{min-height:220px}}
 
+
+/* What's New in Ascendance banner (home): same Ascendance gradient as the combo rows / video badges (.cb-item.asc) */
+.ascban{position:relative;display:flex;align-items:center;gap:clamp(1rem,3vw,2rem);margin:0 0 1.5rem;padding:.45rem clamp(1rem,3vw,1.6rem) .45rem 1rem;min-height:95px;overflow:hidden;
+  border:3px solid var(--edge);border-radius:16px;box-shadow:0 2px 0 var(--shadow);text-decoration:none;color:#f6ead0;
+  background:linear-gradient(90deg,rgba(120,140,230,.30) 0%,rgba(225,220,240,.13) 50%,rgba(225,60,75,.30) 100%),#2e2e2e}
+.ascban .lg{position:relative;flex:none;display:grid;place-items:center}
+.ascban .lg::before{content:"";position:absolute;inset:-18% -14%;background:radial-gradient(closest-side,rgba(10,10,20,.5),transparent);pointer-events:none}
+.ascban img{position:relative;height:84px;width:auto;flex:none;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+.ascban strong{position:relative;font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:.01em;font-size:clamp(1.15rem,3vw,1.7rem);line-height:1.25;color:#f6ead0}
+.ascban .go{position:relative;margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(246,234,208,.55);color:#f6ead0;font-size:1.25rem;transition:transform .15s,background .15s}
+.ascban:hover .go{transform:translateX(3px);background:rgba(246,234,208,.12)}
+.ascban:hover{filter:brightness(1.08)}
+.ascban:focus-visible{outline:3px solid #f0d998;outline-offset:-6px}
+@media (max-width:560px){.ascban{gap:.7rem;padding:.4rem .8rem;min-height:80px}.ascban img{height:66px}.ascban strong{font-size:1.1rem}.ascban .go{width:34px;height:34px;font-size:1rem}}
+.navgroup a[data-id="ascendance"]{background:linear-gradient(90deg,rgba(120,140,230,.30) 0%,rgba(225,220,240,.13) 50%,rgba(225,60,75,.30) 100%),#2e2e2e;background-origin:border-box;margin-bottom:.3rem}
+.navgroup a[data-id="ascendance"][aria-current="page"]{border-color:var(--edge)}
+.navgroup a[data-id="ascendance"]{font-size:.8rem;line-height:1.25;padding:.1rem .5rem .1rem .35rem}
+.navgroup a[data-id="ascendance"] img{width:auto;height:42px;margin:0;filter:drop-shadow(0 0 6px rgba(8,8,16,.85)) drop-shadow(0 0 2px rgba(8,8,16,.9))}
+/* What's New in Ascendance page */
+.vidpair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0 1.6rem}
+.vidpair .vidlink{gap:.9rem;margin:0;padding:.7rem}
+.vidpair .vidlink .vthumb{width:170px}
+@media (max-width:900px){.vidpair{gap:.6rem}.vidpair .vidlink{flex-direction:column;align-items:stretch;gap:.5rem;padding:.5rem}.vidpair .vidlink .vthumb{width:100%}.vidpair strong{font-size:.88rem}}
+div.ph{display:block;white-space:normal;padding:.55rem .85rem;margin:.4rem 0 1.2rem;border-radius:8px;font-size:.92rem}
+div.ph strong{font-style:normal;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.15rem}
+.asc-h1 em{font-style:normal;background:linear-gradient(90deg,#9db2ff,#f2eefa 50%,#ff8a97);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chgimg{display:block;width:100%;max-width:240px;height:auto;margin:.6rem 0 .25rem;border-radius:8px;border:3px solid #121212}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.6rem 0 1.2rem}
+.ba figure{margin:0}.ba figcaption{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.ba img{display:block;width:100%;border-radius:8px;border:3px solid #121212}
+@media (max-width:560px){.ba{grid-template-columns:1fr}}
 /* progression path */
 .path{list-style:none;margin:0 0 .5rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .path a{display:flex;flex-direction:column;gap:.4rem;padding:1rem 1.1rem 1.1rem;text-decoration:none;color:var(--ink);height:100%}
@@ -533,6 +564,12 @@ dialog input:focus{outline:none}
 .build .shot img{border-radius:8px}
 .clip.wide{max-width:720px;aspect-ratio:1288/360}
 .clip{display:block;width:100%;max-width:480px;height:auto;aspect-ratio:16/9;border-radius:10px;border:2px solid var(--edge);background:#000;margin:.6rem 0 .4rem}
+.clipside{display:flex;gap:1.25rem;align-items:center;margin:.6rem 0 .4rem;width:918px}
+.clipside .clip{flex:0 0 480px;margin:0}
+.clipside>div{flex:1;min-width:0}
+.clipside p:first-child{margin-top:0}
+.clipside p:last-child{margin-bottom:0}
+@media (max-width:1239px){.clipside{flex-direction:column;align-items:stretch;width:auto;gap:.8rem}.clipside .clip{flex:none}}
 .clipnote{font-size:.82rem;color:var(--muted);margin:-.1rem 0 1rem}
 .clipnote a{color:var(--link)}
 .coat-in{white-space:nowrap}.coat-in img{width:1.5em;height:1.5em;vertical-align:-.4em;margin-right:.2em}.coat-ammo{display:block;width:100%;max-width:420px;border-radius:8px;border:3px solid #121212;margin:4px 0 14px}.coat-more{font-size:.75em;opacity:.8}
@@ -1085,6 +1122,11 @@ const VIEWS = {
         <button class="faqbtn" data-scroll="faq">FAQ <span aria-hidden="true">↓</span></button>
       </div>
     </section>
+    <a class="ascban" href="#ascendance">
+      <span class="lg"><img src="img/ascendance_logo.webp" alt="Monster Hunter Wilds: Ascendance"></span>
+      <strong>What’s New in Ascendance</strong>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
 
     <h2 class="section-h">Builds</h2>
     <p class="section-sub">Armor and weapons for each stage of the game.</p>
@@ -1349,6 +1391,62 @@ const VIEWS = {
       </div>
     </article>
   `},
+  "ascendance":{ group:null, icon:"ascendance_logo", nav:"New in Ascendance", title:"What’s New in Ascendance", desc:"Bow changes in the Ascendance expansion", html:()=>`
+    <article class="guide">
+      <h1 class="page-h asc-h1">What’s New in <em>Ascendance</em></h1>
+      <div class="vidpair"><a class="card vidlink" href="https://www.youtube.com/watch?v=D5mXdsPDWbw" target="_blank" rel="noopener"><span class="vthumb"><img src="img/fuse_video_thumb.webp" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span><strong>Fuse Arrow Glow Up Was Biblical</strong></a><a class="card vidlink" href="https://www.youtube.com/watch?v=wodwvRdApSI" target="_blank" rel="noopener"><span class="vthumb"><img src="img/phoenix_video_thumb.webp" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span><strong>Is Phoenix Shot Good? Bow Combos Tested</strong></a></div>
+
+      <h2 id="general-changes">General Changes</h2>
+      <h3 class="subh">Flying Swallow Shot and Coatings</h3>
+      <p>Coatings capacity has been increased to <strong class="hi">20</strong>, and Flying Swallow Shot now has an <strong class="hi">automatic reload</strong>.</p>
+      <video class="clip" src="vid/asc_swallow_reload.mp4" poster="vid/asc_swallow_reload_poster.jpg" autoplay muted loop playsinline aria-label="Flying Swallow Shot in Ascendance: Power Coatings go from 14 to 20 during the landing"></video>
+      <p>Although the reload is nice, the new Flying Swallow Shot is <strong class="hi">20% slower</strong>.</p>
+      <video class="clip wide" style="aspect-ratio:1288/640" src="vid/asc_swallow_compare.mp4?v=3" poster="vid/asc_swallow_compare_poster.jpg?v=3" autoplay muted loop playsinline aria-label="Flying Swallow Shot side by side: 1.05 seconds in the base game on the left, 1.27 seconds in Ascendance on the right"></video>
+      <h3 class="subh" id="fuse-arrow">Fuse Arrows</h3>
+      <p>Any basic attack can now be followed up with a <strong class="hi">Fuse Arrow</strong>, which <strong class="hi">regains stamina</strong> and <strong class="hi">maintains your charge level</strong>.</p>
+      <video class="clip wide" style="aspect-ratio:1288/640" src="vid/asc_fuse_stamina.mp4" poster="vid/asc_fuse_stamina_poster.jpg" autoplay muted loop playsinline aria-label="Side by side with stamina bars: Dash Dance on the left drains stamina, Fuse Arrow on the right keeps it up"></video>
+      <p>After any attack, you can do a Fuse Arrow <strong class="hi">faster than you can dash</strong>. Use it to extend your combo or to reposition faster than with a dash.</p>
+      <p>After a Fuse Arrow, you can do a <strong class="hi">Power Shot</strong> and a <strong class="hi">Power Volley</strong>, which makes it a great way to extend your dash dance. The downside is that Fuse Arrow consumes part of your <a href="#basics/trick-arrow-gauge">Trick Arrow gauge</a>.</p>
+      <h3 class="subh">Tracer Arrow</h3>
+      <p>Tracer Arrow duration was improved to <strong class="hi">20 seconds</strong>.</p>
+      <video class="clip" src="vid/asc_tracer.mp4" poster="vid/asc_tracer_poster.jpg" autoplay muted loop playsinline aria-label="Tracer Arrow in Ascendance: the hunter loads a tracer, hits the monster and follows up while the arrows home in"></video>
+      <h3 class="subh">Trick Arrow Gauge</h3>
+      <p>The Trick Arrow gauge was made <strong class="hi">bigger</strong> and <strong class="hi">easier to fill</strong>. It is now easier to maintain, including its multiplier.</p>
+      <div class="ba">
+        <figure><figcaption>Before</figcaption><img src="img/trick_gauge2.webp" alt="Base game Trick Arrow gauge"></figure>
+        <figure><figcaption>After</figcaption><img src="img/trick_gauge_asc2.webp" alt="Ascendance Trick Arrow gauge (beta)"></figure>
+      </div>
+
+      <h2 id="boost-mode">Boost Mode</h2>
+      <p>Ascendance adds <strong class="hi">Boost mode</strong> to the Bow. While boosted, you get access to stronger versions of some moves: <strong class="hi">Thousand Dragons Flash</strong> and <strong class="hi">Phoenix Shot</strong>.</p>
+      <p>During Boost mode, your <strong class="hi">i-frames</strong> and <strong class="hi">counter frames</strong> are increased.</p>
+      <p>You can enter Boost mode either <strong class="hi">manually at any time</strong>, or with a <a href="#ascendance/boost-driver">Boost Driver</a>, a special attack that initiates Boost mode at the same time.</p>
+
+      <h2 id="boost-driver">Boost Driver</h2>
+      <div class="clipside">
+        <video class="clip" src="vid/asc_offset.mp4" poster="vid/asc_offset_poster.jpg" autoplay muted loop playsinline aria-label="Boost Driver offsetting a monster’s attack and knocking it down"></video>
+        <div>
+          <p>The <strong class="hi">Boost Driver</strong> lets you <strong class="hi">offset</strong> a monster’s attack. If you time it correctly, it also counts as a <a href="#basics/discerning-dodge">Discerning Dodge</a>, <strong class="hi">refilling your stamina</strong> and granting you <strong class="hi">max charge level</strong>.</p>
+          <p>The offset can be followed up with a dash, a <a href="#ascendance/td-flash">Thousand Dragons Flash</a>, or directly into a <a href="#ascendance/phoenix-shot">Phoenix Shot</a>.</p>
+          <p>The offset lingers for <strong class="hi">over half a second</strong>, which makes timing it very easy.</p>
+        </div>
+      </div>
+
+      <h2 id="td-flash">Thousand Dragons Flash</h2>
+      <p>Thousand Dragons Flash is an upgrade over the regular Thousand Dragons. It’s <strong class="hi">much faster</strong> and can be performed <strong class="hi">stationary</strong> (1.5 seconds) or <strong class="hi">while moving</strong> (1.67 seconds).</p>
+      <p>On top of being much faster, unlike the regular Thousand Dragons, Thousand Dragons Flash can also be followed up with a <strong class="hi">Power Shot</strong> and a <strong class="hi">Power Volley</strong>.</p>
+      <video class="clip wide" style="aspect-ratio:1288/640" src="vid/asc_td_compare.mp4?v=2" poster="vid/asc_td_compare_poster.jpg" autoplay muted loop playsinline aria-label="Side by side: Thousand Dragons Flash, 150 MV in 1.50 seconds, 100 MV per second, against regular Thousand Dragons, 150 MV in 2.66 seconds, 56.4 MV per second"></video>
+      <p>The Thousand Dragons Flash &gt; Power Shot loop is one of the <strong class="hi">highest DPS repeatable combos</strong> in the Ascendance beta.</p>
+
+      <h2 id="phoenix-shot">Phoenix Shot</h2>
+      <p>A powerful <strong class="hi">long range single hit attack</strong> that can be performed after an <a href="#ascendance/boost-driver">offset evade</a>, a <strong class="hi">Power Shot</strong> or a <strong class="hi">Power Volley</strong>.</p>
+      <video class="clip" src="vid/asc_phoenix_shot.mp4" poster="vid/asc_phoenix_shot_poster.jpg" autoplay muted loop playsinline aria-label="Phoenix Shot with a damage badge: 259 MV in 2.67 seconds, 97.0 MV per second"></video>
+      <div class="clipside">
+        <div><p>Phoenix Shot can only be followed up with a <strong class="hi">dash</strong> or a <strong class="hi">Dragon Piercer</strong>, which makes looping this attack <strong class="hi">weaker than Thousand Dragons Flash</strong>.</p><p>It has other advantages, though: its long range and single hit are very good for <strong class="hi">multiplayer</strong> or <strong class="hi">small weak points</strong>.</p><p>This attack works best as a <strong class="hi">combo ender</strong>.</p></div>
+        <video class="clip" src="vid/asc_phoenix_teostra.mp4?v=2" poster="vid/asc_phoenix_teostra_poster.jpg" autoplay muted loop playsinline aria-label="Teostra opening: Thousand Dragons Flash, Power Shot, Phoenix Shot, 469 MV in 4.88 seconds"></video>
+      </div>
+    </article>
+  `},
   "focus-mode":{ group:"Guides", icon:"add_moves4", title:"Additional Moves", desc:"All extra moves", html:()=>`
     <article class="guide">
       <h1 class="page-h">Additional Moves</h1>
@@ -1608,14 +1706,14 @@ const VIEWS = {
 };
 const NAVICON = {home:"home"};
 
-const ORDER = ["home","low-rank","high-rank","endgame","basics","focus-mode","combos","stamina","skills","matchups","patches","tools","videos"];
+const ORDER = ["home","ascendance","low-rank","high-rank","endgame","basics","focus-mode","combos","stamina","skills","matchups","patches","tools","videos"];
 
 // nav
 const side = document.getElementById("side");
 const groups = {};
 ORDER.forEach(id=>{ const g = VIEWS[id].group || "Start"; (groups[g] ||= []).push(id); });
 side.innerHTML = Object.entries(groups).map(([g,ids])=>`
-  <div class="navgroup"><h4>${g}</h4>${ids.map(id=>{ const ic = VIEWS[id].icon || NAVICON[id]; const st = NAVSTAR[id]; return `<a href="#${id}" data-id="${id}"${st?` class="navbuild ${st[1]}"`:""}>${st?`<svg class="navstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.6-5.5 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L1.9 9l7.2-.6z" fill="${st[0]}" stroke="#2a1406" stroke-width="1.6" stroke-linejoin="round"/></svg>`:ic?`<img src="img/${ic}.webp" alt="">`:""}${VIEWS[id].title}</a>`; }).join("")}</div>`).join("");
+  <div class="navgroup"><h4>${g}</h4>${ids.map(id=>{ const ic = VIEWS[id].icon || NAVICON[id]; const st = NAVSTAR[id]; return `<a href="#${id}" data-id="${id}"${st?` class="navbuild ${st[1]}"`:""}>${st?`<svg class="navstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.6-5.5 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L1.9 9l7.2-.6z" fill="${st[0]}" stroke="#2a1406" stroke-width="1.6" stroke-linejoin="round"/></svg>`:ic?`<img src="img/${ic}.webp" alt="">`:""}${VIEWS[id].nav || VIEWS[id].title}</a>`; }).join("")}</div>`).join("");
 
 const main = document.getElementById("main");
 let navDepth = 0;
