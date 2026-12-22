@@ -203,6 +203,15 @@ main{padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px)
 .navgroup a[data-id="ascendance"]{font-size:.8rem;line-height:1.25;padding:.1rem .5rem .1rem .35rem}
 .navgroup a[data-id="ascendance"] img{width:auto;height:42px;margin:0;filter:drop-shadow(0 0 6px rgba(8,8,16,.85)) drop-shadow(0 0 2px rgba(8,8,16,.9))}
 /* What's New in Ascendance page */
+.asc-page h2,.asc-page h3{scroll-margin-top:18px}
+.asc-page .vidpair,.asc-page .ba{max-width:720px}
+.jumps{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .6rem}
+.jumps button{font:inherit;font-weight:700;font-size:.84rem;min-height:44px;padding:.35rem .72rem;border-radius:10px;border:2px solid var(--edge);background:var(--card);color:var(--cream);cursor:pointer}
+.jumps button:hover{border-color:var(--amber)}
+.asc-foot{color:var(--muted);font-size:.88rem;margin-top:1.4rem}
+.asc-page{position:relative}.asc-page video.clip{cursor:pointer}
+.clip-play{position:absolute;display:grid;place-items:center;pointer-events:none;border-radius:10px;background:rgba(8,8,10,.35)}
+.clip-play svg{width:64px;height:64px}
 .vidpair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0 1.6rem}
 .vidpair .vidlink{gap:.9rem;margin:0;padding:.7rem}
 .vidpair .vidlink .vthumb{width:170px}
@@ -1392,23 +1401,25 @@ const VIEWS = {
     </article>
   `},
   "ascendance":{ group:null, icon:"ascendance_logo", nav:"New in Ascendance", title:"What’s New in Ascendance", desc:"Bow changes in the Ascendance expansion", html:()=>`
-    <article class="guide">
+    <article class="guide asc-page">
       <h1 class="page-h asc-h1">What’s New in <em>Ascendance</em></h1>
       <div class="vidpair"><a class="card vidlink" href="https://www.youtube.com/watch?v=D5mXdsPDWbw" target="_blank" rel="noopener"><span class="vthumb"><img src="img/fuse_video_thumb.webp" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span><strong>Fuse Arrow Glow Up Was Biblical</strong></a><a class="card vidlink" href="https://www.youtube.com/watch?v=wodwvRdApSI" target="_blank" rel="noopener"><span class="vthumb"><img src="img/phoenix_video_thumb.webp" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg></span><strong>Is Phoenix Shot Good? Bow Combos Tested</strong></a></div>
 
+      <nav class="jumps" aria-label="On this page"><button type="button" data-jump="general-changes">General Changes</button><button type="button" data-jump="boost-mode">Boost Mode</button><button type="button" data-jump="boost-driver">Boost Driver</button><button type="button" data-jump="td-flash">Thousand Dragons Flash</button><button type="button" data-jump="phoenix-shot">Phoenix Shot</button></nav>
+
       <h2 id="general-changes">General Changes</h2>
       <h3 class="subh">Flying Swallow Shot and Coatings</h3>
-      <p>Coatings capacity has been increased to <strong class="hi">20</strong>, and Flying Swallow Shot now has an <strong class="hi">automatic reload</strong>.</p>
+      <p>Coating capacity has been increased from 10 to <strong class="hi">20</strong>, and Flying Swallow Shot now has an <strong class="hi">automatic reload</strong>.</p>
       <video class="clip" src="vid/asc_swallow_reload.mp4" poster="vid/asc_swallow_reload_poster.jpg" autoplay muted loop playsinline aria-label="Flying Swallow Shot in Ascendance: Power Coatings go from 14 to 20 during the landing"></video>
       <p>Although the reload is nice, the new Flying Swallow Shot is <strong class="hi">20% slower</strong>.</p>
       <video class="clip wide" style="aspect-ratio:1288/640" src="vid/asc_swallow_compare.mp4?v=3" poster="vid/asc_swallow_compare_poster.jpg?v=3" autoplay muted loop playsinline aria-label="Flying Swallow Shot side by side: 1.05 seconds in the base game on the left, 1.27 seconds in Ascendance on the right"></video>
       <h3 class="subh" id="fuse-arrow">Fuse Arrows</h3>
-      <p>Any basic attack can now be followed up with a <strong class="hi">Fuse Arrow</strong>, which <strong class="hi">regains stamina</strong> and <strong class="hi">maintains your charge level</strong>.</p>
+      <p>Any basic attack can now be followed up with a Fuse Arrow, which <strong class="hi">regains stamina</strong> and <strong class="hi">maintains your charge level</strong>.</p>
       <video class="clip wide" style="aspect-ratio:1288/640" src="vid/asc_fuse_stamina.mp4" poster="vid/asc_fuse_stamina_poster.jpg" autoplay muted loop playsinline aria-label="Side by side with stamina bars: Dash Dance on the left drains stamina, Fuse Arrow on the right keeps it up"></video>
       <p>After any attack, you can do a Fuse Arrow <strong class="hi">faster than you can dash</strong>. Use it to extend your combo or to reposition faster than with a dash.</p>
-      <p>After a Fuse Arrow, you can do a <strong class="hi">Power Shot</strong> and a <strong class="hi">Power Volley</strong>, which makes it a great way to extend your dash dance. The downside is that Fuse Arrow consumes part of your <a href="#basics/trick-arrow-gauge">Trick Arrow gauge</a>.</p>
-      <h3 class="subh">Tracer Arrow</h3>
-      <p>Tracer Arrow duration was improved to <strong class="hi">20 seconds</strong>.</p>
+      <p>After a Fuse Arrow, you can do a Power Shot and a Power Volley, which makes it a great way to extend your dash dance. The downside is that Fuse Arrow consumes part of your <a href="#basics/trick-arrow-gauge">Trick Arrow gauge</a>.</p>
+      <h3 class="subh" id="tracer-arrow">Tracer Arrow</h3>
+      <p>Tracer Arrow duration was improved from 10 to <strong class="hi">20 seconds</strong>.</p>
       <video class="clip" src="vid/asc_tracer.mp4" poster="vid/asc_tracer_poster.jpg" autoplay muted loop playsinline aria-label="Tracer Arrow in Ascendance: the hunter loads a tracer, hits the monster and follows up while the arrows home in"></video>
       <h3 class="subh">Trick Arrow Gauge</h3>
       <p>The Trick Arrow gauge was made <strong class="hi">bigger</strong> and <strong class="hi">easier to fill</strong>. It is now easier to maintain, including its multiplier.</p>
@@ -1418,7 +1429,7 @@ const VIEWS = {
       </div>
 
       <h2 id="boost-mode">Boost Mode</h2>
-      <p>Ascendance adds <strong class="hi">Boost mode</strong> to the Bow. While boosted, you get access to stronger versions of some moves: <strong class="hi">Thousand Dragons Flash</strong> and <strong class="hi">Phoenix Shot</strong>.</p>
+      <p>Ascendance adds Boost mode to the Bow. While boosted, you get access to stronger versions of some moves: <a href="#ascendance/td-flash">Thousand Dragons Flash</a> and <a href="#ascendance/phoenix-shot">Phoenix Shot</a>.</p>
       <p>During Boost mode, your <strong class="hi">i-frames</strong> and <strong class="hi">counter frames</strong> are increased.</p>
       <p>You can enter Boost mode either <strong class="hi">manually at any time</strong>, or with a <a href="#ascendance/boost-driver">Boost Driver</a>, a special attack that initiates Boost mode at the same time.</p>
 
@@ -1426,7 +1437,7 @@ const VIEWS = {
       <div class="clipside">
         <video class="clip" src="vid/asc_offset.mp4" poster="vid/asc_offset_poster.jpg" autoplay muted loop playsinline aria-label="Boost Driver offsetting a monster’s attack and knocking it down"></video>
         <div>
-          <p>The <strong class="hi">Boost Driver</strong> lets you <strong class="hi">offset</strong> a monster’s attack. If you time it correctly, it also counts as a <a href="#basics/discerning-dodge">Discerning Dodge</a>, <strong class="hi">refilling your stamina</strong> and granting you <strong class="hi">max charge level</strong>.</p>
+          <p>The Boost Driver lets you <strong class="hi">offset</strong> a monster’s attack. If you time it correctly, it also counts as a <a href="#basics/discerning-dodge">Discerning Dodge</a>, <strong class="hi">refilling your stamina</strong> and granting you <strong class="hi">max charge level</strong>.</p>
           <p>The offset can be followed up with a dash, a <a href="#ascendance/td-flash">Thousand Dragons Flash</a>, or directly into a <a href="#ascendance/phoenix-shot">Phoenix Shot</a>.</p>
           <p>The offset lingers for <strong class="hi">over half a second</strong>, which makes timing it very easy.</p>
         </div>
@@ -1434,17 +1445,18 @@ const VIEWS = {
 
       <h2 id="td-flash">Thousand Dragons Flash</h2>
       <p>Thousand Dragons Flash is an upgrade over the regular Thousand Dragons. It’s <strong class="hi">much faster</strong> and can be performed <strong class="hi">stationary</strong> (1.5 seconds) or <strong class="hi">while moving</strong> (1.67 seconds).</p>
-      <p>On top of being much faster, unlike the regular Thousand Dragons, Thousand Dragons Flash can also be followed up with a <strong class="hi">Power Shot</strong> and a <strong class="hi">Power Volley</strong>.</p>
+      <p>Unlike the regular Thousand Dragons, it can also be <strong class="hi">followed up</strong> with a Power Shot and a Power Volley.</p>
       <video class="clip wide" style="aspect-ratio:1288/640" src="vid/asc_td_compare.mp4?v=2" poster="vid/asc_td_compare_poster.jpg" autoplay muted loop playsinline aria-label="Side by side: Thousand Dragons Flash, 150 MV in 1.50 seconds, 100 MV per second, against regular Thousand Dragons, 150 MV in 2.66 seconds, 56.4 MV per second"></video>
       <p>The Thousand Dragons Flash &gt; Power Shot loop is one of the <strong class="hi">highest DPS repeatable combos</strong> in the Ascendance beta.</p>
 
       <h2 id="phoenix-shot">Phoenix Shot</h2>
-      <p>A powerful <strong class="hi">long range single hit attack</strong> that can be performed after an <a href="#ascendance/boost-driver">offset evade</a>, a <strong class="hi">Power Shot</strong> or a <strong class="hi">Power Volley</strong>.</p>
+      <p>A powerful <strong class="hi">long range single hit attack</strong> that can be performed after a <a href="#ascendance/boost-driver">Boost Driver</a>, a Power Shot or a Power Volley.</p>
       <video class="clip" src="vid/asc_phoenix_shot.mp4" poster="vid/asc_phoenix_shot_poster.jpg" autoplay muted loop playsinline aria-label="Phoenix Shot with a damage badge: 259 MV in 2.67 seconds, 97.0 MV per second"></video>
       <div class="clipside">
-        <div><p>Phoenix Shot can only be followed up with a <strong class="hi">dash</strong> or a <strong class="hi">Dragon Piercer</strong>, which makes looping this attack <strong class="hi">weaker than Thousand Dragons Flash</strong>.</p><p>It has other advantages, though: its long range and single hit are very good for <strong class="hi">multiplayer</strong> or <strong class="hi">small weak points</strong>.</p><p>This attack works best as a <strong class="hi">combo ender</strong>.</p></div>
-        <video class="clip" src="vid/asc_phoenix_teostra.mp4?v=2" poster="vid/asc_phoenix_teostra_poster.jpg" autoplay muted loop playsinline aria-label="Teostra opening: Thousand Dragons Flash, Power Shot, Phoenix Shot, 469 MV in 4.88 seconds"></video>
+        <div><p>Phoenix Shot can only be followed up with a dash or a Dragon Piercer, which makes looping this attack <strong class="hi">weaker than Thousand Dragons Flash</strong>.</p><p>It has other advantages, though: its long range and single hit are very good for <strong class="hi">multiplayer</strong> or <strong class="hi">small weak points</strong>.</p><p>This attack works best as a <strong class="hi">combo ender</strong>.</p></div>
+        <video class="clip" src="vid/asc_phoenix_teostra.mp4?v=3" poster="vid/asc_phoenix_teostra_poster.jpg?v=3" autoplay muted loop playsinline aria-label="Teostra opening: Thousand Dragons Flash, Power Shot, Phoenix Shot, 469 MV in 4.88 seconds"></video>
       </div>
+      <p class="asc-foot">All numbers come from the Ascendance beta and may change at release.</p>
     </article>
   `},
   "focus-mode":{ group:"Guides", icon:"add_moves4", title:"Additional Moves", desc:"All extra moves", html:()=>`
@@ -1716,9 +1728,9 @@ side.innerHTML = Object.entries(groups).map(([g,ids])=>`
   <div class="navgroup"><h4>${g}</h4>${ids.map(id=>{ const ic = VIEWS[id].icon || NAVICON[id]; const st = NAVSTAR[id]; return `<a href="#${id}" data-id="${id}"${st?` class="navbuild ${st[1]}"`:""}>${st?`<svg class="navstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.6-5.5 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L1.9 9l7.2-.6z" fill="${st[0]}" stroke="#2a1406" stroke-width="1.6" stroke-linejoin="round"/></svg>`:ic?`<img src="img/${ic}.webp" alt="">`:""}${VIEWS[id].nav || VIEWS[id].title}</a>`; }).join("")}</div>`).join("");
 
 const main = document.getElementById("main");
-let navDepth = 0;
+let navDepth = 0, backY = null;
 const menuBtn = document.getElementById("menuBtn");
-const clipObs = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if(e.isIntersecting){ v.muted = true; v.play().catch(()=>{}); } else if(!v.paused) v.pause(); }), { rootMargin:"300px 0px" });
+const clipObs = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if(e.isIntersecting){ if(v.dataset.held) return; v.muted = true; v.play().catch(()=>{}); } else if(!v.paused) v.pause(); }), { rootMargin:"300px 0px" });
 function render(){
   let [id, anchor] = location.hash.replace("#","").split("/");
   if(!VIEWS[id]) id = "home";
@@ -1730,10 +1742,25 @@ function render(){
   side.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); document.body.classList.remove("navlock");
   // Clips load and play only when scrolled near the screen, and pause when off screen (keeps mobile data fast)
   clipObs.disconnect();
+  main.querySelectorAll(".asc-page video.clip").forEach(v=>{ v.tabIndex = 0; if(matchMedia("(prefers-reduced-motion: reduce)").matches) holdClip(v, true); });
   main.querySelectorAll("video[data-lazy]").forEach(v=>clipObs.observe(v));
   const t = anchor && document.getElementById(anchor);
   if(t){ if(t.tagName==="DETAILS") t.open = true; const sec = t.closest("details.sec"); if(sec) sec.open = true; t.scrollIntoView(); t.classList.add("flash"); } else window.scrollTo(0,0);
+  if(backY!=null){ const y = backY; backY = null; window.scrollTo(0,y); setTimeout(()=>window.scrollTo(0,y),120); }
 }
+// Back returns to where you were reading: the position is stored on the history entry when a link is clicked
+addEventListener("popstate", e=>{ backY = e.state && e.state.y!=null ? e.state.y : null; });
+document.addEventListener("click", e=>{ if(e.target.closest('a[href^="#"]')) try { history.replaceState({y:scrollY}, ""); } catch(err){} }, true);
+// Ascendance clips: tap (or Enter / Space) to pause and play
+function holdClip(v, on){
+  if(on){ v.dataset.held = "1"; v.pause(); const s = document.createElement("span"); s.className = "clip-play"; s.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#121212" fill-opacity=".8" stroke="#f1e6cc" stroke-width="3"/><path d="M26 20v24l19-12z" fill="#f1e6cc"/></svg>'; v.after(s); v._play = s; placePlay(v); }
+  else { delete v.dataset.held; if(v._play) v._play.remove(); v._play = null; v.muted = true; v.play().catch(()=>{}); }
+}
+function placePlay(v){ const s = v._play; if(!s) return; Object.assign(s.style, {left:v.offsetLeft+"px", top:v.offsetTop+"px", width:v.offsetWidth+"px", height:v.offsetHeight+"px"}); }
+addEventListener("resize", ()=>main.querySelectorAll("video[data-held]").forEach(placePlay));
+main.addEventListener("click", e=>{ const v = e.target.closest(".asc-page video.clip"); if(v) holdClip(v, !v.dataset.held); });
+main.addEventListener("keydown", e=>{ if((e.key==="Enter"||e.key===" ") && e.target.matches(".asc-page video.clip")){ e.preventDefault(); holdClip(e.target, !e.target.dataset.held); } });
+main.addEventListener("click", e=>{ const b = e.target.closest("[data-jump]"); if(b) document.getElementById(b.dataset.jump).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
 menuBtn.addEventListener("click",()=>{ const o = side.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); document.body.classList.toggle("navlock", o); });
 window.addEventListener("hashchange", render);
 render();
